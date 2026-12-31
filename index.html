@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fahrwert – Elektro, Verbrenner und Kauf vergleichen</title>
+  <meta name="description" content="Vergleiche die effektiven Monatskosten von Elektro-Leasing, Verbrenner-Leasing und Autokauf mit deinem eigenen Fahrprofil.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="stil.css">
+  <script defer src="kosten.js"></script>
+  <script defer src="import.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+ <a class="brand" href="#vergleich"><img alt="" width="36" height="32" src="assets/mark.svg">Fahrwert</a>
+ <nav><a href="#vergleich" class="active">Vergleich</a><a href="#details">Kostenanalyse</a>
+ <button data-action="library"><i data-icon="bookmark"></i>Gespeichert</button></nav>
+ <button class="primary" data-action="import"><i data-icon="link"></i>Angebot importieren</button>
+</header>
+<main id="vergleich">
+ <section class="summary" aria-label="Ergebnis und Fahrprofil">
+  <div class="hero">
+   <div class="art"></div>
+   <div class="winner">
+    <div class="eyebrow"><i data-icon="trophy"></i><span id="bestLabel">Günstigste Option</span></div>
+    <h1 id="bestName"></h1>
+    <div class="price"><strong id="bestPrice"></strong> <span>/ Monat</span></div>
+    <div id="saving"></div>
+   </div>
+  </div>
+  <div class="profile">
+   <div class="setting">
+    <label for="km"><i data-icon="gauge"></i>Fahrleistung</label>
+    <div class="settingVal"><input aria-label="Kilometer pro Jahr" type="text" inputmode="numeric" maxlength="7" id="km"> <span>km / Jahr</span></div>
+    <input id="kmRange" type="range" min="500" max="50000" step="500" aria-label="Jahreskilometer einstellen">
+   </div>
+   <div class="setting">
+    <label for="months"><i data-icon="calendar"></i>Laufzeit</label>
+    <div class="settingVal"><input type="number" id="months" min="1" max="120"> <span>Monate</span></div>
+    <input type="range" aria-label="Monate einstellen" id="monthRange" min="6" max="72" step="6">
+   </div>
+   <div class="setting charge">
+    <label for="homeRange"><i data-icon="plug"></i>Ladeanteil</label>
+    <div class="settingVal"><b id="home"></b> <span>zu Hause</span><em></em><b id="away"></b> <span>öffentlich</span></div>
+    <input type="range" id="homeRange" min="0" max="100">
+   </div>
+   <button class="outline" data-action="energy"><i data-icon="sliders"></i>Energiepreise</button>
+  </div>
+ </section>
+ <div class="bar">
+  <h2>Kostenvergleich</h2>
+  <div class="tabs" id="period">
+   <button data-mode="month" aria-pressed="true">Monatlich</button>
+   <button data-mode="total" aria-pressed="false">Gesamt</button>
+   <button data-mode="km" aria-pressed="false">Pro km</button>
+  </div>
+ </div>
+ <div id="notes"></div>
+ <section id="cards" aria-label="Optionen"></section>
+ <div class="actions">
+  <span id="example"></span>
+  <button data-action="reset"><i data-icon="reset"></i>Zurücksetzen</button>
+  <button data-action="save" class="outline"><i data-icon="bookmark"></i>Vergleich speichern</button>
+ </div>
+ <section id="details">
+  <div class="bar"><h2>Kostenanalyse</h2><button class="outline" data-action="print"><i data-icon="print"></i>Drucken / PDF</button></div>
+  <div class="panel" id="analysis"></div>
+  <div class="panel" id="breakdown"></div>
+  <details class="panel"><summary>Wie wird gerechnet?</summary>
+  <p>Die effektiven Monatskosten sind der Durchschnitt deiner Kosten über die Laufzeit. Beim Leasing zählen die Rate, anteilige Sonderzahlung, Nebenkosten und mögliche Mehrkilometer. Der Kauf kostet den Wertverlust (Kaufpreis abzüglich Verkaufserlös) plus Kreditzinsen und Nebenkosten. Der Kredit wird in gleich hohen Raten über die Vergleichsdauer vollständig getilgt. Der Eigenanteil steckt bereits im Kaufpreis.</p>
+  <p>Für die laufende Belastung rechnen wir Rate bzw. Kreditrate, Energie und laufende Kosten einschließlich Rücklagen für jährliche Ausgaben. Die Startzahlung enthält Eigenanteil bzw. Sonderzahlung, Überführung, Zulassung und weitere Einmalkosten. Zuschüsse mindern die effektiven Kosten, sind aber kein sofort verfügbarer Betrag. Mehrkilometer fallen rechnerisch zum Vertragsende an. Minderkilometervergütungen und entgangene Anlagezinsen sind nicht eingerechnet.</p>
+  <p>Der Energiebedarf ergibt sich aus Jahreskilometern und Verbrauch pro 100 km. Strom wird nach geladenen Kilowattstunden gewichtet. Bei eingetragenem Ladeverlust teilen wir den Verbrauch durch den nutzbaren Anteil. Enthält dein Verbrauch schon Ladeverluste, lass den Wert bei 0 %.</p>
+  <p>Die Laufzeit oben ist der Vergleichszeitraum. Ohne feste Vertragsdauer gilt sie für alle Varianten. Bei abweichenden Verträgen rechnen wir die durchschnittlichen Monatskosten auf denselben Zeitraum hoch. Prüfe Raten und Wiederverkaufswert nach jeder Änderung der Laufzeit oder Fahrleistung. Beträge werden erst bei der Anzeige gerundet.</p>
+  </details>
+ </section>
+</main>
+<footer><span>Fahrwert</span><span id="privacy">Deine Vergleiche bleiben in diesem Browser.</span></footer>
+<dialog id="modal" aria-labelledby="modalHeading"></dialog>
+<div id="toast" role="status"></div>
+</body></html>

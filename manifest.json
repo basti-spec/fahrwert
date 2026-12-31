@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Fahrwert – Angebotsvergleich",
+  "version": "1.0.0",
+  "description": "Öffnet den lokalen Kostenvergleich und liest auf Wunsch Fahrzeugangebote der unterstützten Portale aus.",
+  "permissions": [
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*.goleasy.de/*",
+    "https://*.meinauto.de/*",
+    "https://*.leasingmarkt.de/*",
+    "https://*.mobile.de/*",
+    "https://*.null-leasing.com/*"
+  ],
+  "action": {
+    "default_title": "Fahrwert öffnen"
+  },
+  "background": {
+    "service_worker": "start.js"
+  }
+}
